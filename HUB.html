@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY JOURNEY — โรงเรียนพูลเจริญวิทยาคม</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@400;500;600&family=Itim&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffdf6;--ink:#4a4040;
+  --pink:#ff8fab;--pink-l:#fff0f4;--pink-b:#ffd6e3;
+  --blue:#7ec8e3;--blue-l:#eef7fb;--blue-b:#c5e8f5;
+  --green:#5fbf8f;--green-l:#eef8f2;--green-b:#c2e8d4;
+  --purple:#b08fea;--purple-l:#f4eeff;--purple-b:#d9c5f8;
+  --yellow:#f0a93a;--yellow-l:#fffaec;--yellow-b:#ffe2a8;
+  --teal:#4dbfbf;--teal-l:#edfafa;--teal-b:#b2e8e8;
+  --shadow:0 4px 20px rgba(180,140,140,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(circle,#ffd6e360 1px,transparent 1px),radial-gradient(circle,#ffe2a860 1px,transparent 1px);
+  background-size:28px 28px,56px 56px;background-position:0 0,14px 14px;
+  font-family:'Sarabun',sans-serif;color:var(--ink);min-height:100vh;padding-bottom:60px;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#fff9f0,#fff0f8 50%,#f0f8ff);
+  border-bottom:3px dashed var(--pink-b);
+  padding:28px 20px 22px;text-align:center;position:relative;overflow:hidden;
+}
+.header::before{content:"✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧";display:block;color:var(--pink-b);font-size:13px;letter-spacing:3px;margin-bottom:8px}
+.eyebrow{font-family:'Itim';font-size:13px;color:#b0a6a6;letter-spacing:.5px;margin-bottom:8px}
+.hero-title{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ht{font-family:'Mali';font-weight:700;font-size:clamp(36px,9vw,68px);text-shadow:2px 2px 0 rgba(0,0,0,.05)}
+.tagline{display:inline-block;background:var(--yellow-l);border:2px solid var(--yellow-b);border-radius:30px;
+  padding:8px 24px;font-family:'Mali';font-size:15px;color:#a07000;margin-top:4px}
+.decos{font-size:22px;letter-spacing:6px;margin-top:8px}
+
+/* PROGRESS BAR */
+.progress-wrap{max-width:640px;margin:20px auto 0;padding:0 20px}
+.prog-label{font-family:'Mali';font-size:13px;color:#b0a6a6;margin-bottom:6px;text-align:center}
+.prog-bar{background:#f0e8e8;border-radius:20px;height:10px;overflow:hidden}
+.prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));transition:width .6s ease}
+.prog-steps{display:flex;justify-content:space-between;margin-top:6px}
+.prog-step{font-family:'Itim';font-size:11px;color:#c8b8b8}
+.prog-step.done{color:var(--green);font-weight:700}
+
+/* GRID */
+.main{max-width:960px;margin:28px auto 0;padding:0 16px}
+.section-label{font-family:'Mali';font-weight:700;font-size:17px;color:#8a7a7a;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,#e8e0e0,transparent);border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:32px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}}
+
+/* CARD */
+.card{
+  background:#fff;border-radius:22px;box-shadow:var(--shadow);
+  padding:22px 18px 18px;text-align:center;position:relative;
+  text-decoration:none;color:inherit;display:block;
+  transition:.2s;cursor:pointer;border:2.5px solid transparent;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(180,140,140,.2)}
+.card.done{opacity:1}
+.card-badge{
+  position:absolute;top:-10px;right:16px;
+  background:var(--green);color:#fff;font-family:'Mali';font-size:12px;font-weight:700;
+  border-radius:20px;padding:3px 12px;
+  display:none;
+}
+.card.done .card-badge{display:block}
+.card-emoji{font-size:36px;margin-bottom:10px;display:block}
+.card-level{font-family:'Mali';font-weight:700;font-size:22px;margin-bottom:4px}
+.card-name{font-family:'Mali';font-weight:700;font-size:15px;margin-bottom:6px}
+.card-desc{font-family:'Sarabun';font-size:13px;color:#9a9090;line-height:1.5;margin-bottom:14px}
+.card-btn{
+  display:inline-block;border-radius:20px;padding:7px 20px;
+  font-family:'Mali';font-weight:700;font-size:14px;
+  border:none;cursor:pointer;transition:.15s;color:#fff;
+}
+.card-btn:hover{filter:brightness(1.08)}
+
+/* per-level colors */
+.c-m1{border-color:var(--pink-b)}.c-m1 .card-level{color:var(--pink)}.c-m1 .card-btn{background:var(--pink)}
+.c-m2{border-color:var(--green-b)}.c-m2 .card-level{color:var(--green)}.c-m2 .card-btn{background:var(--green)}
+.c-m3{border-color:var(--purple-b)}.c-m3 .card-level{color:var(--purple)}.c-m3 .card-btn{background:var(--purple)}
+.c-m4{border-color:var(--yellow-b)}.c-m4 .card-level{color:var(--yellow)}.c-m4 .card-btn{background:var(--yellow)}
+.c-m5{border-color:var(--blue-b)}.c-m5 .card-level{color:var(--blue)}.c-m5 .card-btn{background:var(--blue)}
+.c-m6{border-color:var(--teal-b)}.c-m6 .card-level{color:var(--teal)}.c-m6 .card-btn{background:var(--teal)}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:8px;font-family:'Mali';font-size:14px;color:#b0a6a6}
+.footer a{color:var(--purple);text-decoration:none;font-weight:700}
+.footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">งานแนะแนว · โรงเรียนพูลเจริญวิทยาคม</div>
+  <div class="hero-title">
+    <span class="ht" style="color:var(--pink)">MY</span>
+    <span class="ht" style="color:var(--purple)">JOURNEY</span>
+  </div>
+  <div class="tagline">🌟 6 ปีแห่งการค้นพบตัวเอง เส้นทางของเธอเริ่มต้นที่นี่ 🌟</div>
+  <div class="decos">🌈 ⭐ ✨ 💛 ✨ ⭐ 🌈</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="prog-label" id="progLabel">กำลังโหลด...</div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <div class="prog-steps">
+    <span class="prog-step" id="ps1">ม.1</span>
+    <span class="prog-step" id="ps2">ม.2</span>
+    <span class="prog-step" id="ps3">ม.3</span>
+    <span class="prog-step" id="ps4">ม.4</span>
+    <span class="prog-step" id="ps5">ม.5</span>
+    <span class="prog-step" id="ps6">ม.6</span>
+  </div>
+</div>
+
+<div class="main">
+  <div class="section-label">📚 ม.ต้น — รู้จักตัวเอง</div>
+  <div class="grid">
+    <a class="card c-m1" id="card-m1" href="MY_M1_START.html">
+      <span class="card-badge">✓ ทำแล้ว</span>
+      <span class="card-emoji">🌈</span>
+      <div class="card-level">M.1</div>
+      <div class="card-name">START</div>
+      <div class="card-desc">ก้าวแรกของ ม.ต้น เริ่มต้นที่ตัวเรา</div>
+      <button class="card-btn" onclick="event.preventDefault();window.location='MY_M1_START.html'">เปิดใบกิจกรรม →</button>
+    </a>
+    <a class="card c-m2" id="card-m2" href="MY_M2_GROWTH.html">
+      <span class="card-badge">✓ ทำแล้ว</span>
+      <span class="card-emoji">🌱</span>
+      <div class="card-level">M.2</div>
+      <div class="card-name">GROWTH</div>
+      <div class="card-desc">ปีแห่งการเติบโต รู้จักตัวเองมากขึ้น</div>
+      <button class="card-btn" onclick="event.preventDefault();window.location='MY_M2_GROWTH.html'">เปิดใบกิจกรรม →</button>
+    </a>
+    <a class="card c-m3" id="card-m3" href="MY_M3_CROSSROADS.html">
+      <span class="card-badge">✓ ทำแล้ว</span>
+      <span class="card-emoji">🧭</span>
+      <div class="card-level">M.3</div>
+      <div class="card-name">CROSSROADS</div>
+      <div class="card-desc">ทางแยกสำคัญ เลือกเส้นทางของตัวเอง</div>
+      <button class="card-btn" onclick="event.preventDefault();window.location='MY_M3_CROSSROADS.html'">เปิดใบกิจกรรม →</button>
+    </a>
+  </div>
+
+  <div class="section-label">🚀 ม.ปลาย — วางแผนอนาคต</div>
+  <div class="grid">
+    <a class="card c-m4" id="card-m4" href="MY_M4_JOURNEY.html">
+      <span class="card-badge">✓ ทำแล้ว</span>
+      <span class="card-emoji">🌅</span>
+      <div class="card-level">M.4</div>
+      <div class="card-name">JOURNEY</div>
+      <div class="card-desc">การเดินทางครั้งใหม่ เริ่มต้นที่การรู้จักตัวเอง</div>
+      <button class="card-btn" onclick="event.preventDefault();window.location='MY_M4_JOURNEY.html'">เปิดใบกิจกรรม →</button>
+    </a>
+    <a class="card c-m5" id="card-m5" href="MY_M5_EXPLORE.html">
+      <span class="card-badge">✓ ทำแล้ว</span>
+      <span class="card-emoji">🔭</span>
+      <div class="card-level">M.5</div>
+      <div class="card-name">EXPLORE</div>
+      <div class="card-desc">สำรวจความถนัด ค้นหาเส้นทางที่ใช่</div>
+      <button class="card-btn" onclick="event.preventDefault();window.location='MY_M5_EXPLORE.html'">เปิดใบกิจกรรม →</button>
+    </a>
+    <a class="card c-m6" id="card-m6" href="MY_M6_TCAS_PLAN.html">
+      <span class="card-badge">✓ ทำแล้ว</span>
+      <span class="card-emoji">🎯</span>
+      <div class="card-level">M.6</div>
+      <div class="card-name">TCAS PLAN</div>
+      <div class="card-desc">ปีแห่งการตัดสินใจ วางแผนสู่เป้าหมาย TCAS</div>
+      <button class="card-btn" onclick="event.preventDefault();window.location='MY_M6_TCAS_PLAN.html'">เปิดใบกิจกรรม →</button>
+    </a>
+  </div>
+
+  <div class="footer">
+    งานแนะแนว โรงเรียนพูลเจริญวิทยาคม · จ.สมุทรปราการ<br>
+    <a href="DASHBOARD.html">🔐 หน้าแดชบอร์ดครู</a>
+  </div>
+</div>
+
+<script>
+// LS keys for each level
+const KEYS = {
+  'm1':'naenae_m1_start','m2':'naenae_m2_growth','m3':'naenae_m3_crossroads',
+  'm4':'naenae_m4_journey','m5':'naenae_m5_explore','m6':'naenae_m6_tcas'
+};
+
+function hasData(key){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    // consider "done" if name is filled
+    return !!(d.info && d.info.name && d.info.name.trim());
+  }catch(_){return false;}
+}
+
+function updateProgress(){
+  const levels = ['m1','m2','m3','m4','m5','m6'];
+  let done = 0;
+  levels.forEach((lv,i)=>{
+    const isDone = hasData(KEYS[lv]);
+    if(isDone){
+      done++;
+      document.getElementById('card-'+lv).classList.add('done');
+      const ps = document.getElementById('ps'+(i+1));
+      if(ps) ps.classList.add('done');
+    }
+  });
+  const pct = Math.round(done/6*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progLabel').textContent =
+    done===0 ? '✨ เริ่มต้นเส้นทางของเธอได้เลย!' :
+    done===6 ? '🎉 ครบทุกระดับแล้ว! ยอดเยี่ยมมาก!' :
+    `📍 ทำแล้ว ${done} / 6 ระดับ (${pct}%)`;
+}
+
+updateProgress();
+</script>
+</body>
+</html>

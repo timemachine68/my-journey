@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY M.2 GROWTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@400;500;600&family=Itim&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6fdf8; --ink:#4a4040;
+  --acc:#5fbf8f; --acc-l:#eef8f2; --acc-b:#c2e8d4;
+  --pink:#ff8fab;--pink-l:#fff0f4;--pink-b:#ffd6e3;
+  --blue:#7ec8e3;--blue-l:#eef7fb;--blue-b:#c5e8f5;
+  --green:#5fbf8f;--green-l:#eef8f2;--green-b:#c2e8d4;
+  --purple:#b08fea;--purple-l:#f4eeff;--purple-b:#d9c5f8;
+  --yellow:#f0a93a;--yellow-l:#fffaec;--yellow-b:#ffe2a8;
+  --shadow:0 4px 16px rgba(180,140,140,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);
+  background-image:radial-gradient(circle,#c2e8d480 1px,transparent 1px),radial-gradient(circle,#c5e8f580 1px,transparent 1px);
+  background-size:28px 28px,56px 56px;background-position:0 0,14px 14px;
+  font-family:'Sarabun',sans-serif;color:var(--ink);min-height:100vh;padding:0 0 90px;}
+.header{background:linear-gradient(135deg,#fff9f0,#eef8f2 55%,#f0f8ff);border-bottom:3px dashed var(--acc-b);
+  padding:22px 20px 16px;text-align:center;position:relative;overflow:hidden;}
+.header:before{content:"✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧";display:block;color:var(--acc-b);font-size:13px;letter-spacing:2px;margin-bottom:6px;}
+.eyebrow{font-family:'Itim';font-size:12px;color:#b0a6a6;letter-spacing:.5px;margin-bottom:6px}
+.header-title{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.tw{font-family:'Mali';font-weight:700;font-size:clamp(34px,8.5vw,60px);text-shadow:2px 2px 0 rgba(0,0,0,.06)}
+.tagline{display:inline-block;background:var(--acc-l);border:2px solid var(--acc-b);border-radius:30px;
+  padding:7px 22px;font-family:'Mali';font-size:15px;color:var(--acc);margin:10px 0 4px;}
+.decos{font-size:20px;letter-spacing:5px;margin-top:2px}
+.info-row{background:#fff;border-bottom:2px dashed var(--yellow-b);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;}
+.info-field{display:flex;align-items:center;gap:8px;flex:1;min-width:140px}
+.info-label{font-family:'Mali';font-size:14px;color:#888;white-space:nowrap}
+.info-input{flex:1;border:none;border-bottom:2px solid var(--acc-b);background:transparent;font-family:'Sarabun';font-size:15px;color:var(--ink);outline:none;padding:3px 6px;min-width:60px;}
+.info-input:focus{border-bottom-color:var(--acc)}
+.main{max-width:900px;margin:0 auto;padding:20px 14px 0}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:600px){.sec-grid{grid-template-columns:1fr}}
+.sec-card{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px;position:relative}
+.sec-card.pink{border:2.5px solid var(--pink-b)}.sec-card.blue{border:2.5px solid var(--blue-b)}
+.sec-card.green{border:2.5px solid var(--green-b)}.sec-card.purple{border:2.5px solid var(--purple-b)}
+.sec-card.yellow{border:2.5px solid var(--yellow-b)}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Mali';font-weight:700;font-size:16px;color:#fff;flex-shrink:0;}
+.num-pink{background:var(--pink)}.num-blue{background:var(--blue)}.num-green{background:var(--green)}.num-purple{background:var(--purple)}.num-yellow{background:var(--yellow)}
+.sec-title{font-family:'Mali';font-weight:700;font-size:16px}
+.sec-sub{font-family:'Itim';font-size:12.5px;color:#9a9090;margin-top:1px}
+.t-pink{color:var(--pink)}.t-blue{color:var(--blue)}.t-green{color:var(--green)}.t-purple{color:var(--purple)}.t-yellow{color:var(--yellow)}
+.num-items{display:flex;flex-direction:column;gap:10px}
+.num-item{display:flex;align-items:flex-start;gap:8px}
+.num-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Mali';font-weight:700;font-size:12px;flex-shrink:0;margin-top:2px;}
+.dot-pink{background:var(--pink-l);color:var(--pink);border:1.5px solid var(--pink-b)}
+.dot-blue{background:var(--blue-l);color:var(--blue);border:1.5px solid var(--blue-b)}
+.dot-green{background:var(--green-l);color:var(--green);border:1.5px solid var(--green-b)}
+.dot-purple{background:var(--purple-l);color:var(--purple);border:1.5px solid var(--purple-b)}
+.dot-yellow{background:var(--yellow-l);color:var(--yellow);border:1.5px solid var(--yellow-b)}
+.num-ta{flex:1}
+.num-ta textarea{width:100%;border:none;border-bottom:1.5px dashed #ddd;background:transparent;resize:none;font-family:'Sarabun';font-size:14px;color:var(--ink);outline:none;padding:3px 4px;line-height:1.5;min-height:36px;transition:border-color .2s;}
+.num-ta textarea:focus{border-bottom-color:var(--acc-b)}
+.free-area{width:100%;border:none;background:transparent;resize:none;font-family:'Sarabun';font-size:14px;color:var(--ink);outline:none;padding:4px 0;line-height:2;min-height:100px;background-image:repeating-linear-gradient(transparent,transparent 27px,#e8e8e8 27px,#e8e8e8 28px);}
+.add-btn{background:var(--acc-l);border:1.5px dashed var(--acc);color:var(--acc);border-radius:20px;padding:5px 14px;font-family:'Mali';font-size:13px;cursor:pointer}
+.chat-wrap{background:linear-gradient(135deg,#fff9f9,#f9f4ff);border:2px solid var(--acc-b);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);}
+.chat-label{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:#fff;font-family:'Mali';font-weight:700;font-size:16px;border-radius:20px;padding:6px 16px;margin-bottom:14px;}
+.chat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:560px){.chat-grid{grid-template-columns:1fr}}
+.chat-bubble{background:#fff;border-radius:16px;padding:13px 14px;border:2px solid var(--acc-b);box-shadow:0 3px 10px rgba(180,140,160,.08);}
+.bubble-q{display:flex;align-items:center;gap:6px;font-family:'Mali';font-size:14px;color:var(--acc);margin-bottom:8px}
+.chat-bubble textarea{width:100%;border:none;border-bottom:1.5px dashed var(--acc-b);background:transparent;resize:none;font-family:'Sarabun';font-size:13.5px;color:var(--ink);outline:none;padding:3px 2px;line-height:1.8;min-height:54px;}
+.chat-note{text-align:center;background:var(--yellow-l);border-radius:14px;padding:10px 16px;font-family:'Mali';font-size:14px;color:#a07000;border:1.5px dashed var(--yellow-b);}
+.ref-wrap{background:linear-gradient(135deg,#f9f9ff,#fffaf0);border:2px solid var(--purple-b);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);}
+.ref-label{font-family:'Mali';font-weight:700;font-size:18px;color:var(--purple);border-bottom:2px solid var(--purple-b);padding-bottom:8px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:560px){.ref-grid{grid-template-columns:1fr}}
+.ref-prompt{background:var(--purple-l);border:2px solid var(--purple-b);border-radius:14px;padding:11px 14px;font-family:'Mali';font-size:15px;color:var(--purple);text-align:center;margin-bottom:12px;}
+.ref-main textarea{width:100%;border:none;background:transparent;resize:none;font-family:'Sarabun';font-size:14px;color:var(--ink);outline:none;padding:4px 0;line-height:2;min-height:110px;background-image:repeating-linear-gradient(transparent,transparent 27px,var(--purple-b) 27px,var(--purple-b) 28px);}
+.ref-side{background:var(--yellow-l);border:2px solid var(--yellow-b);border-radius:16px;padding:14px;}
+.ref-side-title{font-family:'Mali';font-weight:700;font-size:14px;color:var(--yellow);margin-bottom:10px}
+.ref-q{display:flex;align-items:flex-start;gap:7px;margin-bottom:9px}
+.ref-q span{color:var(--pink);flex-shrink:0;margin-top:2px}
+.ref-q textarea{flex:1;border:none;border-bottom:1.5px dashed var(--yellow-b);background:transparent;resize:none;font-family:'Sarabun';font-size:13px;color:var(--ink);outline:none;padding:2px 2px;line-height:1.6;min-height:32px;}
+.footer-banner{max-width:900px;margin:0 auto;padding:0 14px;}
+.footer-inner{background:linear-gradient(135deg,var(--purple-l),var(--pink-l),var(--blue-l));border:2px solid var(--acc-b);border-radius:20px;padding:16px 24px;text-align:center;font-family:'Mali';font-weight:700;font-size:16px;color:#7a6a6a;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.save-bar{position:fixed;bottom:18px;right:18px;z-index:100;display:flex;gap:10px;flex-direction:column;align-items:flex-end;}
+.btn{border:none;border-radius:30px;font-family:'Mali';font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.15s;padding:12px 22px;color:#fff}
+.btn-save{background:var(--acc);box-shadow:0 4px 0 rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.12)}
+.btn-send{background:var(--blue);box-shadow:0 4px 0 #4a9bc0,0 6px 18px rgba(126,200,227,.4)}
+.btn:hover{filter:brightness(1.06);transform:translateY(-2px)}.btn:active{transform:translateY(0)}
+.btn-send:disabled{opacity:.6;cursor:wait;transform:none}
+.btn-clear{background:#fff;color:#bbb;border:2px solid #eee;border-radius:30px;padding:8px 16px;font-family:'Mali';font-size:13px;cursor:pointer}
+.btn-clear:hover{border-color:var(--acc);color:var(--acc)}
+.toast{position:fixed;bottom:88px;right:18px;background:#4caf50;color:#fff;border-radius:20px;padding:10px 20px;font-family:'Mali';font-size:14px;display:none;z-index:200;box-shadow:0 4px 14px rgba(0,0,0,.15);}
+.toast.show{display:block;animation:fadeUp .3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+
+/* ===== rating widget ===== */
+.rate-wrap{background:linear-gradient(135deg,#fffaec,#fff0f4);border:2px solid #ffe2a8;border-radius:20px;padding:16px 18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(180,140,140,.15);text-align:center}
+.rate-q{font-family:'Mali','Kanit','Sarabun',sans-serif;font-weight:700;font-size:15px;color:#a07000;margin-bottom:12px}
+.rate-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rate-pill{width:46px;height:46px;border-radius:50%;border:2px solid #ffe2a8;background:#fff;font-family:'Mali','Kanit','Sarabun',sans-serif;font-weight:700;font-size:18px;color:#f0a93a;cursor:pointer;transition:.15s}
+.rate-pill:hover{transform:translateY(-2px)}
+.rate-pill.on{background:#f0a93a;color:#fff;border-color:#f0a93a;box-shadow:0 4px 10px rgba(240,169,58,.4)}
+.rate-scale{display:flex;justify-content:space-between;max-width:300px;margin:10px auto 0;font-size:11px;color:#b0a6a6}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">งานแนะแนว · โรงเรียนพูลเจริญวิทยาคม</div>
+  <div class="header-title"><span class="tw" style="color:#5fbf8f">MY</span><span class="tw" style="color:#7ec8e3">M.2</span><span class="tw" style="color:#b08fea">GROWTH</span></div>
+  <div class="tagline">🌱 ปีแห่งการเติบโต... รู้จักตัวเองมากขึ้น 🌱</div>
+  <div class="decos">🌿 💚 ☁️ ✨ ☁️ 💚 🌿</div>
+</div>
+<div class="info-row">
+  <div class="info-field" style="flex:3;min-width:200px"><span class="info-label">ชื่อ-สกุล</span><input class="info-input" id="name" type="text" placeholder="..........................."></div>
+  <div class="info-field" style="flex:1.5"><span class="info-label">ชั้น</span><input class="info-input" id="klass" type="text" placeholder="ม.2/..."></div>
+  <div class="info-field" style="flex:1"><span class="info-label">เลขที่</span><input class="info-input" id="num" type="text" placeholder="..."></div>
+  <div class="info-field" style="flex:2"><span class="info-label">วันที่</span><input class="info-input" id="date" type="date"></div>
+</div>
+<div class="main">
+  <div class="sec-grid"><div class="sec-card green"><div class="sec-head"><div class="sec-num num-green">1</div><div><div class="sec-title t-green">จุดแข็งของฉัน</div><div class="sec-sub">สิ่งที่ฉันทำได้ดี / คนอื่นชมว่าเราเก่งเรื่องอะไร</div></div></div><div class="num-items" id="m2a" data-dot="dot-green" data-field="จุดแข็งของฉัน"><div class="num-item"><div class="num-dot dot-green">1</div><div class="num-ta"><textarea placeholder="เขียนได้เลยนะ..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-green">2</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-green">3</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-green">4</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div></div><div style="text-align:right;margin-top:10px"><button class="add-btn" onclick="addItem('m2a','dot-green')">+ เพิ่มข้อ</button></div></div><div class="sec-card blue"><div class="sec-head"><div class="sec-num num-blue">2</div><div><div class="sec-title t-blue">สิ่งที่อยากพัฒนา</div><div class="sec-sub">เรื่องที่อยากทำให้ดีขึ้นกว่าเดิม</div></div></div><div class="num-items" id="m2b" data-dot="dot-blue" data-field="สิ่งที่อยากพัฒนา"><div class="num-item"><div class="num-dot dot-blue">1</div><div class="num-ta"><textarea placeholder="เขียนได้เลยนะ..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-blue">2</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-blue">3</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-blue">4</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div></div><div style="text-align:right;margin-top:10px"><button class="add-btn" onclick="addItem('m2b','dot-blue')">+ เพิ่มข้อ</button></div></div></div>
+  <div class="sec-grid"><div class="sec-card purple"><div class="sec-head"><div class="sec-num num-purple">3</div><div><div class="sec-title t-purple">เวลาเครียดหรือโกรธ ฉันทำยังไง</div><div class="sec-sub">วิธีที่ช่วยให้ใจสงบ / คนที่เราพูดด้วยได้</div></div></div><textarea class="free-area" data-field="เวลาเครียดหรือโกรธ ฉันทำยังไง" placeholder="เขียนได้เลยนะ..."></textarea></div><div class="sec-card pink"><div class="sec-head"><div class="sec-num num-pink">4</div><div><div class="sec-title t-pink">เป้าหมายปีนี้</div><div class="sec-sub">ทั้งเรื่องเรียน เพื่อน กิจกรรม ฯลฯ</div></div></div><div class="num-items" id="m2d" data-dot="dot-pink" data-field="เป้าหมายปีนี้"><div class="num-item"><div class="num-dot dot-pink">1</div><div class="num-ta"><textarea placeholder="เขียนได้เลยนะ..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-pink">2</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-pink">3</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot dot-pink">4</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div></div><div style="text-align:right;margin-top:10px"><button class="add-btn" onclick="addItem('m2d','dot-pink')">+ เพิ่มข้อ</button></div></div></div>
+  <div class="chat-wrap">
+    <div class="chat-label">💬 ช่วงพูดคุย</div>
+    <div class="chat-grid"><div class="chat-bubble"><div class="bubble-q">💬 ช่วงนี้มีเรื่องอะไรกวนใจไหม</div><textarea data-field="พูดคุย:กวนใจ" rows="3" placeholder="เขียนได้เลยนะ..."></textarea></div><div class="chat-bubble"><div class="bubble-q">💬 เวลามีปัญหา เราปรึกษาใครได้บ้าง</div><textarea data-field="พูดคุย:ปรึกษาใคร" rows="3" placeholder="เขียนได้เลยนะ..."></textarea></div></div>
+    <div class="chat-note">💚 ทุกความรู้สึกมีที่ทางของมัน เราดูแลใจไปด้วยกันนะ</div>
+  </div>
+  <div class="rate-wrap">
+    <div class="rate-q">⭐ วันนี้ฉันรู้จักตัวเองมากขึ้นแค่ไหน?</div>
+    <div class="rate-pills" id="ratePills">
+      <button type="button" class="rate-pill" data-v="1" onclick="setRating(1)">1</button>
+      <button type="button" class="rate-pill" data-v="2" onclick="setRating(2)">2</button>
+      <button type="button" class="rate-pill" data-v="3" onclick="setRating(3)">3</button>
+      <button type="button" class="rate-pill" data-v="4" onclick="setRating(4)">4</button>
+      <button type="button" class="rate-pill" data-v="5" onclick="setRating(5)">5</button>
+    </div>
+    <div class="rate-scale"><span>ยังไม่ชัดเจน</span><span>มั่นใจมาก</span></div>
+    <input type="hidden" id="rating" value="">
+  </div>
+  <div class="ref-wrap">
+    <div class="ref-label">✏️ Reflection</div>
+    <div class="ref-grid">
+      <div class="ref-main">
+        <div class="ref-prompt">💚 &quot;ปีนี้ฉันอยากเติบโตเป็นคนแบบไหน&quot; 💚</div>
+        <textarea data-field="Reflection:อยากเติบโตเป็นคนแบบไหน" placeholder="เขียนได้เลยนะ..."></textarea>
+      </div>
+      <div class="ref-side" data-field="คำถามชวนคิด">
+        <div class="ref-side-title">💡 คำถามชวนคิด</div>
+        <div class="ref-q"><span>💗</span><textarea rows="2" placeholder="จุดแข็งที่อยากใช้ให้มากขึ้น..."></textarea></div><div class="ref-q"><span>💗</span><textarea rows="2" placeholder="นิสัยที่อยากปรับ..."></textarea></div><div class="ref-q"><span>💗</span><textarea rows="2" placeholder="เวลาท้อ ฉันจะให้กำลังใจตัวเองว่า..."></textarea></div><div class="ref-q"><span>💗</span><textarea rows="2" placeholder="1 ปีจากนี้อยากเห็นตัวเองเป็นแบบไหน..."></textarea></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer-banner"><div class="footer-inner">เติบโตทีละนิด • ในแบบของตัวเอง 💚</div></div>
+<div class="save-bar">
+  <button class="btn btn-send" id="submitBtn" onclick="submitToSheet()">📤 ส่งเข้าระบบ</button>
+  <button class="btn-clear" id="sendBtn" onclick="sendAnswer()">🖼 บันทึกรูป</button>
+  <button class="btn btn-save" onclick="saveAll(false)">💾 บันทึกคำตอบ</button>
+  <button class="btn-clear" onclick="clearAll()">🗑 ล้างทั้งหมด</button>
+</div>
+<div class="toast" id="toast">✅ บันทึกแล้ว!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// ===== CONFIG =====
+const CONFIG = {
+  WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx-u4DPvvlYBagDedWbU3f_tyS8ZbKVT4S_R5XivP4i1AzvenQh5P9hyJxAF_WUnP8n_A/exec',
+  LEVEL: 'M2'
+};
+// ===== RATING =====
+function setRating(v){
+  const inp=document.getElementById('rating'); if(inp) inp.value=v||'';
+  document.querySelectorAll('#ratePills .rate-pill').forEach(p=>{
+    p.classList.toggle('on',String(p.dataset.v)===String(v));
+  });
+  if(v) debounceSave();
+}
+// ===== BUILD PAYLOAD =====
+function buildPayload(){
+  const g=id=>{const e=document.getElementById(id);return e?e.value:'';};
+  const fields=[];
+  document.querySelectorAll('[data-field]').forEach(el=>{
+    const label=el.getAttribute('data-field');
+    const inputs=el.matches('textarea,input')?[el]:[...el.querySelectorAll('textarea,input')];
+    const val=inputs.map(x=>x.value.trim()).filter(Boolean).join(' | ');
+    fields.push({label,value:val});
+  });
+  return {level:CONFIG.LEVEL,name:g('name'),klass:g('klass'),num:g('num'),date:g('date'),rating:g('rating'),fields};
+}
+// ===== SUBMIT TO SHEET =====
+async function submitToSheet(){
+  const btn=document.getElementById('submitBtn'),old=btn.textContent;
+  const nm=(document.getElementById('name').value||'').trim();
+  if(!nm){showToast('✏️ ใส่ชื่อก่อนนะ');document.getElementById('name').focus();return;}
+  saveAll(true); btn.disabled=true; btn.textContent='⏳ กำลังส่ง...';
+  try{
+    const res=await fetch(CONFIG.WEB_APP_URL,{method:'POST',body:JSON.stringify(buildPayload())});
+    let ok=true;try{const j=await res.json();ok=(j.ok!==false);}catch(_){}
+    btn.disabled=false;btn.textContent=old;
+    showToast(ok?'✅ ส่งเข้าระบบแล้ว!':'⚠️ ส่งแล้ว แต่ระบบตอบไม่ชัด');
+  }catch(err){
+    btn.disabled=false;btn.textContent=old;
+    showToast('⚠️ ส่งไม่สำเร็จ ลองใหม่ (ร่างถูกเซฟไว้แล้ว)');
+  }
+}
+// ===== ADD ITEM (dynamic numbered list) =====
+function addItem(containerId,dotClass){
+  const c=document.getElementById(containerId);
+  const n=c.querySelectorAll('.num-item').length+1;
+  const div=document.createElement('div');div.className='num-item';
+  div.innerHTML='<div class="num-dot '+dotClass+'">'+n+'</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div>';
+  c.appendChild(div);
+  div.querySelector('textarea').focus();
+  saveAll(true);
+}
+// ===== AUTO RESIZE + DEBOUNCED SAVE =====
+let saveTimer;
+function debounceSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveAll(true),800);}
+document.addEventListener('input',e=>{
+  if(e.target.tagName==='TEXTAREA'){e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px';}
+  debounceSave();
+});
+// ===== COLLECT / SAVE / LOAD =====
+function collectData(){
+  const d={info:{},textareas:{},lists:{}};
+  ['name','klass','num','date'].forEach(id=>{const el=document.getElementById(id);if(el)d.info[id]=el.value;});
+  d.rating=(document.getElementById('rating')||{}).value||'';
+  document.querySelectorAll('textarea').forEach((t,i)=>{d.textareas['ta_'+i]=t.value;});
+  document.querySelectorAll('.num-items').forEach(c=>{d.lists[c.id]=c.querySelectorAll('.num-item').length;});
+  return d;
+}
+function saveAll(silent){
+  try{localStorage.setItem('naenae_m2_growth',JSON.stringify(collectData()));if(!silent)showToast();}
+  catch(e){if(!silent)showToast('❌ บันทึกไม่สำเร็จ');}
+}
+function loadSaved(){
+  try{
+    const raw=localStorage.getItem('naenae_m2_growth');if(!raw)return;
+    const d=JSON.parse(raw);
+    if(d.info){['name','klass','num','date'].forEach(id=>{if(d.info[id]!=null){const el=document.getElementById(id);if(el)el.value=d.info[id];}});}
+    if(d.lists){Object.keys(d.lists).forEach(id=>{const c=document.getElementById(id);if(!c)return;const dc=c.getAttribute('data-dot')||'';while(c.querySelectorAll('.num-item').length<d.lists[id])addItem(id,dc);});}
+    if(d.rating)setRating(d.rating);
+    if(d.textareas){[...document.querySelectorAll('textarea')].forEach((t,i)=>{const v=d.textareas['ta_'+i];if(v!=null){t.value=v;t.style.height='auto';t.style.height=t.scrollHeight+'px';}});}
+  }catch(e){}
+}
+function clearAll(){
+  if(!confirm('ล้างคำตอบทั้งหมดหรือเปล่า?'))return;
+  localStorage.removeItem('naenae_m2_growth');
+  document.querySelectorAll('textarea').forEach(t=>{t.value='';t.style.height='auto';});
+  ['name','klass','num','date'].forEach(id=>{const el=document.getElementById(id);if(el&&id!=='date')el.value='';});
+  setRating('');
+  showToast('🗑 ล้างแล้ว!');
+}
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg||'✅ บันทึกแล้ว!';
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);
+}
+// ===== EXPORT PNG =====
+async function sendAnswer(){
+  const btn=document.getElementById('sendBtn'),bar=document.querySelector('.save-bar'),old=btn.textContent;
+  btn.disabled=true;btn.textContent='⏳ กำลังสร้างรูป...';bar.style.visibility='hidden';
+  saveAll(true);await new Promise(r=>setTimeout(r,200));
+  try{
+    const canvas=await html2canvas(document.body,{scale:2,useCORS:true,backgroundColor:'#f6fdf8',
+      windowWidth:document.documentElement.scrollWidth,windowHeight:document.documentElement.scrollHeight});
+    const nm=(document.getElementById('name').value||'นักเรียน').trim().replace(/\s+/g,'_');
+    const a=document.createElement('a');a.download='MY_M2_GROWTH'+'_'+nm+'.png';a.href=canvas.toDataURL('image/png');a.click();
+    bar.style.visibility='visible';btn.disabled=false;btn.textContent=old;
+    showToast('📤 ดาวน์โหลดรูปแล้ว! ส่งให้ครูได้เลย');
+  }catch(e){bar.style.visibility='visible';btn.disabled=false;btn.textContent=old;showToast('❌ สร้างรูปไม่สำเร็จ ลองใหม่นะ');}
+}
+const di=document.getElementById('date');if(di&&!di.value)di.value=new Date().toISOString().split('T')[0];
+loadSaved();
+</script>
+
+
+</body>
+</html>

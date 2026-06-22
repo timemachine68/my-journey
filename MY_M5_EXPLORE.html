@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY M.5 EXPLORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfbf8; --ink:#2f3338; --muted:#7b8088;
+  --pri:#b07a4a; --pri-l:#f7f1ea; --pri-b:#e5d3bf;
+  --sec:#7d8b5a; --sec-l:#f1f3ea;
+  --line:#e7e4df; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--ink);min-height:100vh;padding:0 0 90px;
+  background-image:linear-gradient(180deg,#f7f1ea,transparent 320px);}
+.header{padding:30px 20px 22px;text-align:center;border-bottom:1px solid var(--line);background:#fff;}
+.eyebrow{font-family:'Kanit';font-weight:500;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--pri);margin-bottom:12px}
+.header-title{font-family:'Kanit';font-weight:600;font-size:clamp(30px,7vw,52px);letter-spacing:1px;line-height:1.05;color:var(--ink)}
+.header-title .acc{color:var(--pri)}
+.tagline{font-family:'Sarabun';font-size:15px;color:var(--muted);margin-top:10px}
+.rule{width:46px;height:3px;background:var(--pri);border-radius:3px;margin:14px auto 0}
+.info-row{max-width:900px;margin:0 auto;padding:16px 16px 4px;display:flex;flex-wrap:wrap;gap:14px;}
+.info-field{display:flex;align-items:center;gap:8px;flex:1;min-width:140px}
+.info-label{font-family:'Kanit';font-weight:500;font-size:13px;color:var(--muted);white-space:nowrap}
+.info-input{flex:1;border:none;border-bottom:1.5px solid var(--line);background:transparent;font-family:'Sarabun';font-size:15px;color:var(--ink);outline:none;padding:4px 4px;min-width:60px;}
+.info-input:focus{border-bottom-color:var(--pri)}
+.main{max-width:900px;margin:0 auto;padding:14px 16px 0}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:640px){.sec-grid{grid-template-columns:1fr}}
+.sec-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;box-shadow:0 1px 3px rgba(40,40,50,.04)}
+.sec-card.s{border-top:3px solid var(--sec)}
+.sec-card.p{border-top:3px solid var(--pri)}
+.sec-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px}
+.sec-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Kanit';font-weight:600;font-size:14px;color:#fff;flex-shrink:0;background:var(--pri)}
+.sec-card.s .sec-num{background:var(--sec)}
+.sec-title{font-family:'Kanit';font-weight:600;font-size:16px;color:var(--ink);line-height:1.25}
+.sec-sub{font-family:'Sarabun';font-size:12.5px;color:var(--muted);margin-top:2px}
+.num-items{display:flex;flex-direction:column;gap:10px}
+.num-item{display:flex;align-items:flex-start;gap:9px}
+.num-dot{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Kanit';font-weight:600;font-size:11px;flex-shrink:0;margin-top:3px;background:var(--pri-l);color:var(--pri);border:1px solid var(--pri-b)}
+.num-dot.chip-s{background:var(--sec-l);color:var(--sec);border-color:var(--sec)}
+.num-ta{flex:1}
+.num-ta textarea{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;resize:none;font-family:'Sarabun';font-size:14px;color:var(--ink);outline:none;padding:3px 2px;line-height:1.5;min-height:34px;transition:border-color .2s;}
+.num-ta textarea:focus{border-bottom-color:var(--pri)}
+.free-area{width:100%;border:none;background:transparent;resize:none;font-family:'Sarabun';font-size:14px;color:var(--ink);outline:none;padding:4px 0;line-height:2;min-height:104px;background-image:repeating-linear-gradient(transparent,transparent 27px,var(--line) 27px,var(--line) 28px);}
+.add-btn{background:transparent;border:1px solid var(--pri-b);color:var(--pri);border-radius:8px;padding:5px 14px;font-family:'Kanit';font-weight:500;font-size:12.5px;cursor:pointer;transition:.15s}
+.add-btn:hover{background:var(--pri-l)}
+.chat-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(40,40,50,.04)}
+.chat-label{font-family:'Kanit';font-weight:600;font-size:15px;color:var(--pri);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.chat-label:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--pri);display:inline-block;transform:rotate(45deg)}
+.chat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.chat-grid{grid-template-columns:1fr}}
+.chat-bubble{background:var(--pri-l);border:1px solid var(--pri-b);border-radius:12px;padding:13px 14px;}
+.bubble-q{font-family:'Kanit';font-weight:500;font-size:13.5px;color:var(--ink);margin-bottom:8px}
+.chat-bubble textarea{width:100%;border:none;border-bottom:1px solid var(--pri-b);background:transparent;resize:none;font-family:'Sarabun';font-size:13.5px;color:var(--ink);outline:none;padding:3px 2px;line-height:1.7;min-height:50px;}
+.chat-note{text-align:center;margin-top:12px;font-family:'Sarabun';font-size:13.5px;color:var(--muted);font-style:italic}
+.ref-wrap{background:var(--sec-l);border:1px solid var(--line);border-left:4px solid var(--sec);border-radius:14px;padding:20px;margin-bottom:16px;}
+.ref-label{font-family:'Kanit';font-weight:600;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--sec);margin-bottom:14px}
+.ref-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+@media(max-width:560px){.ref-grid{grid-template-columns:1fr}}
+.ref-prompt{font-family:'Kanit';font-weight:600;font-size:17px;color:var(--ink);margin-bottom:12px;line-height:1.35}
+.ref-main textarea{width:100%;border:none;background:transparent;resize:none;font-family:'Sarabun';font-size:14px;color:var(--ink);outline:none;padding:4px 0;line-height:2;min-height:120px;background-image:repeating-linear-gradient(transparent,transparent 27px,rgba(0,0,0,.07) 27px,rgba(0,0,0,.07) 28px);}
+.ref-side-title{font-family:'Kanit';font-weight:500;font-size:13px;color:var(--muted);margin-bottom:10px}
+.ref-q{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px}
+.ref-q b{color:var(--sec);font-weight:700;flex-shrink:0;margin-top:1px;font-family:'Kanit'}
+.ref-q textarea{flex:1;border:none;border-bottom:1px solid rgba(0,0,0,.1);background:transparent;resize:none;font-family:'Sarabun';font-size:13px;color:var(--ink);outline:none;padding:2px 2px;line-height:1.6;min-height:30px;}
+.footer-banner{max-width:900px;margin:0 auto;padding:0 16px;}
+.footer-inner{border-top:1px solid var(--line);padding:18px 10px;text-align:center;font-family:'Kanit';font-weight:500;font-size:15px;color:var(--muted);letter-spacing:.3px}
+.save-bar{position:fixed;bottom:18px;right:18px;z-index:100;display:flex;gap:10px;flex-direction:column;align-items:flex-end;}
+.btn{border:none;border-radius:10px;font-family:'Kanit';font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.15s;padding:11px 20px;color:#fff}
+.btn-save{background:var(--pri);box-shadow:0 4px 14px rgba(40,40,60,.18)}
+.btn-send{background:var(--sec);box-shadow:0 4px 14px rgba(40,40,60,.18)}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+.btn-send:disabled{opacity:.6;cursor:wait;transform:none}
+.btn-clear{background:#fff;color:#9aa0a8;border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-family:'Kanit';font-weight:500;font-size:12.5px;cursor:pointer}
+.btn-clear:hover{border-color:var(--pri);color:var(--pri)}
+.toast{position:fixed;bottom:88px;right:18px;background:#2f3338;color:#fff;border-radius:10px;padding:10px 18px;font-family:'Kanit';font-weight:500;font-size:13.5px;display:none;z-index:200;box-shadow:0 4px 14px rgba(0,0,0,.2);}
+.toast.show{display:block;animation:fadeUp .3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+
+/* ===== rating widget ===== */
+.rate-wrap{background:linear-gradient(135deg,#fffaec,#fff0f4);border:2px solid #ffe2a8;border-radius:20px;padding:16px 18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(180,140,140,.15);text-align:center}
+.rate-q{font-family:'Mali','Kanit','Sarabun',sans-serif;font-weight:700;font-size:15px;color:#a07000;margin-bottom:12px}
+.rate-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rate-pill{width:46px;height:46px;border-radius:50%;border:2px solid #ffe2a8;background:#fff;font-family:'Mali','Kanit','Sarabun',sans-serif;font-weight:700;font-size:18px;color:#f0a93a;cursor:pointer;transition:.15s}
+.rate-pill:hover{transform:translateY(-2px)}
+.rate-pill.on{background:#f0a93a;color:#fff;border-color:#f0a93a;box-shadow:0 4px 10px rgba(240,169,58,.4)}
+.rate-scale{display:flex;justify-content:space-between;max-width:300px;margin:10px auto 0;font-size:11px;color:#b0a6a6}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">งานแนะแนว · โรงเรียนพูลเจริญวิทยาคม</div>
+  <div class="header-title">MY <span class="acc">M.5</span> EXPLORE</div>
+  <div class="tagline">สำรวจความถนัด ค้นหาเส้นทางที่ใช่</div>
+  <div class="rule"></div>
+</div>
+<div class="info-row">
+  <div class="info-field" style="flex:3;min-width:200px"><span class="info-label">ชื่อ-สกุล</span><input class="info-input" id="name" type="text" placeholder="..........................."></div>
+  <div class="info-field" style="flex:1.5"><span class="info-label">ชั้น</span><input class="info-input" id="klass" type="text" placeholder="ม.5/..."></div>
+  <div class="info-field" style="flex:1"><span class="info-label">เลขที่</span><input class="info-input" id="num" type="text" placeholder="..."></div>
+  <div class="info-field" style="flex:2"><span class="info-label">วันที่</span><input class="info-input" id="date" type="date"></div>
+</div>
+<div class="main">
+  <div class="sec-grid"><div class="sec-card p"><div class="sec-head"><div class="sec-num">1</div><div><div class="sec-title">วิชา &amp; สิ่งที่ฉันทำได้ดี</div><div class="sec-sub">สิ่งที่ทำแล้วทั้งชอบและถนัด</div></div></div><div class="num-items" id="m5a" data-dot="chip-p" data-field="วิชา/สิ่งที่ทำได้ดี"><div class="num-item"><div class="num-dot chip-p">1</div><div class="num-ta"><textarea placeholder="เขียนได้เลย..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-p">2</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-p">3</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-p">4</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div></div><div style="text-align:right;margin-top:10px"><button class="add-btn" onclick="addItem('m5a','chip-p')">+ เพิ่มข้อ</button></div></div><div class="sec-card p"><div class="sec-head"><div class="sec-num">2</div><div><div class="sec-title">อาชีพที่สนใจ</div><div class="sec-sub">อาชีพที่อยากเป็น และเพราะอะไร</div></div></div><div class="num-items" id="m5b" data-dot="chip-p" data-field="อาชีพที่สนใจ"><div class="num-item"><div class="num-dot chip-p">1</div><div class="num-ta"><textarea placeholder="เขียนได้เลย..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-p">2</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-p">3</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-p">4</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div></div><div style="text-align:right;margin-top:10px"><button class="add-btn" onclick="addItem('m5b','chip-p')">+ เพิ่มข้อ</button></div></div></div>
+  <div class="sec-grid"><div class="sec-card s"><div class="sec-head"><div class="sec-num">3</div><div><div class="sec-title">คณะ / สาขาที่กำลังมอง</div><div class="sec-sub">คณะ สาขา และมหาวิทยาลัยที่สนใจ</div></div></div><textarea class="free-area" data-field="คณะ/สาขาที่กำลังมอง" placeholder="เขียนได้เลย..."></textarea></div><div class="sec-card s"><div class="sec-head"><div class="sec-num">4</div><div><div class="sec-title">สิ่งที่ต้องพัฒนาปีนี้</div><div class="sec-sub">ทักษะหรือคะแนนที่ต้องเตรียม</div></div></div><div class="num-items" id="m5d" data-dot="chip-s" data-field="สิ่งที่ต้องพัฒนาปีนี้"><div class="num-item"><div class="num-dot chip-s">1</div><div class="num-ta"><textarea placeholder="เขียนได้เลย..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-s">2</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-s">3</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div><div class="num-item"><div class="num-dot chip-s">4</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div></div></div><div style="text-align:right;margin-top:10px"><button class="add-btn" onclick="addItem('m5d','chip-s')">+ เพิ่มข้อ</button></div></div></div>
+  <div class="chat-wrap">
+    <div class="chat-label">พูดคุยในห้องเรียน</div>
+    <div class="chat-grid"><div class="chat-bubble"><div class="bubble-q">กังวลเรื่องการเลือกคณะไหม</div><textarea data-field="พูดคุย:กังวลเรื่องเลือกคณะ" rows="3" placeholder="เขียนได้เลย..."></textarea></div><div class="chat-bubble"><div class="bubble-q">ใครคือแรงบันดาลใจของเรา</div><textarea data-field="พูดคุย:แรงบันดาลใจ" rows="3" placeholder="เขียนได้เลย..."></textarea></div></div>
+    <div class="chat-note">ยังไม่ต้องรู้คำตอบทั้งหมดวันนี้ ค่อยๆ สำรวจไปด้วยกัน</div>
+  </div>
+  <div class="rate-wrap">
+    <div class="rate-q">⭐ วันนี้ฉันชัดเจนกับเส้นทางอนาคตมากแค่ไหน?</div>
+    <div class="rate-pills" id="ratePills">
+      <button type="button" class="rate-pill" data-v="1" onclick="setRating(1)">1</button>
+      <button type="button" class="rate-pill" data-v="2" onclick="setRating(2)">2</button>
+      <button type="button" class="rate-pill" data-v="3" onclick="setRating(3)">3</button>
+      <button type="button" class="rate-pill" data-v="4" onclick="setRating(4)">4</button>
+      <button type="button" class="rate-pill" data-v="5" onclick="setRating(5)">5</button>
+    </div>
+    <div class="rate-scale"><span>ยังไม่ชัดเจน</span><span>มั่นใจมาก</span></div>
+    <input type="hidden" id="rating" value="">
+  </div>
+  <div class="ref-wrap">
+    <div class="ref-label">Reflection</div>
+    <div class="ref-grid">
+      <div class="ref-main">
+        <div class="ref-prompt">จบ ม.6 ฉันอยากเดินเข้าสู่เส้นทางไหน</div>
+        <textarea data-field="Reflection:เส้นทางที่อยากเดินหลังจบ ม.6" placeholder="เขียนความคิดของเราที่นี่..."></textarea>
+      </div>
+      <div>
+        <div data-field="คำถามชวนคิด" style="display:contents"><div class="ref-side-title">คำถามชวนคิด</div>
+        <div class="ref-q"><b>—</b><textarea data-field="คำถามชวนคิด" rows="2" placeholder="สิ่งที่ฉันให้คุณค่าในการทำงาน..."></textarea></div><div class="ref-q"><b>—</b><textarea data-field="คำถามชวนคิด" rows="2" placeholder="จุดแข็งที่จะพาฉันไปถึงเป้าหมาย..."></textarea></div><div class="ref-q"><b>—</b><textarea data-field="คำถามชวนคิด" rows="2" placeholder="สิ่งที่ต้องเริ่มลงมือตั้งแต่วันนี้..."></textarea></div><div class="ref-q"><b>—</b><textarea data-field="คำถามชวนคิด" rows="2" placeholder="ภาพตัวเองในอีก 4 ปีข้างหน้า..."></textarea></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer-banner"><div class="footer-inner">ทุกการสำรวจ คือก้าวที่เข้าใกล้ตัวเองมากขึ้น</div></div>
+<div class="save-bar">
+  <button class="btn btn-send" id="submitBtn" onclick="submitToSheet()">📤 ส่งเข้าระบบ</button>
+  <button class="btn-clear" id="sendBtn" onclick="sendAnswer()">🖼 บันทึกรูป</button>
+  <button class="btn btn-save" onclick="saveAll(false)">💾 บันทึกคำตอบ</button>
+  <button class="btn-clear" onclick="clearAll()">🗑 ล้างทั้งหมด</button>
+</div>
+<div class="toast" id="toast">✅ บันทึกแล้ว!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// ===== CONFIG =====
+const CONFIG = {
+  WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx-u4DPvvlYBagDedWbU3f_tyS8ZbKVT4S_R5XivP4i1AzvenQh5P9hyJxAF_WUnP8n_A/exec',
+  LEVEL: 'M5'
+};
+// ===== RATING =====
+function setRating(v){
+  const inp=document.getElementById('rating'); if(inp) inp.value=v||'';
+  document.querySelectorAll('#ratePills .rate-pill').forEach(p=>{
+    p.classList.toggle('on',String(p.dataset.v)===String(v));
+  });
+  if(v) debounceSave();
+}
+// ===== BUILD PAYLOAD =====
+function buildPayload(){
+  const g=id=>{const e=document.getElementById(id);return e?e.value:'';};
+  const fields=[];
+  document.querySelectorAll('[data-field]').forEach(el=>{
+    const label=el.getAttribute('data-field');
+    const inputs=el.matches('textarea,input')?[el]:[...el.querySelectorAll('textarea,input')];
+    const val=inputs.map(x=>x.value.trim()).filter(Boolean).join(' | ');
+    fields.push({label,value:val});
+  });
+  return {level:CONFIG.LEVEL,name:g('name'),klass:g('klass'),num:g('num'),date:g('date'),rating:g('rating'),fields};
+}
+// ===== SUBMIT TO SHEET =====
+async function submitToSheet(){
+  const btn=document.getElementById('submitBtn'),old=btn.textContent;
+  const nm=(document.getElementById('name').value||'').trim();
+  if(!nm){showToast('✏️ ใส่ชื่อก่อนนะ');document.getElementById('name').focus();return;}
+  saveAll(true); btn.disabled=true; btn.textContent='⏳ กำลังส่ง...';
+  try{
+    const res=await fetch(CONFIG.WEB_APP_URL,{method:'POST',body:JSON.stringify(buildPayload())});
+    let ok=true;try{const j=await res.json();ok=(j.ok!==false);}catch(_){}
+    btn.disabled=false;btn.textContent=old;
+    showToast(ok?'✅ ส่งเข้าระบบแล้ว!':'⚠️ ส่งแล้ว แต่ระบบตอบไม่ชัด');
+  }catch(err){
+    btn.disabled=false;btn.textContent=old;
+    showToast('⚠️ ส่งไม่สำเร็จ ลองใหม่ (ร่างถูกเซฟไว้แล้ว)');
+  }
+}
+// ===== ADD ITEM (dynamic numbered list) =====
+function addItem(containerId,dotClass){
+  const c=document.getElementById(containerId);
+  const n=c.querySelectorAll('.num-item').length+1;
+  const div=document.createElement('div');div.className='num-item';
+  div.innerHTML='<div class="num-dot '+dotClass+'">'+n+'</div><div class="num-ta"><textarea placeholder="..." rows="2"></textarea></div>';
+  c.appendChild(div);
+  div.querySelector('textarea').focus();
+  saveAll(true);
+}
+// ===== AUTO RESIZE + DEBOUNCED SAVE =====
+let saveTimer;
+function debounceSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveAll(true),800);}
+document.addEventListener('input',e=>{
+  if(e.target.tagName==='TEXTAREA'){e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px';}
+  debounceSave();
+});
+// ===== COLLECT / SAVE / LOAD =====
+function collectData(){
+  const d={info:{},textareas:{},lists:{}};
+  ['name','klass','num','date'].forEach(id=>{const el=document.getElementById(id);if(el)d.info[id]=el.value;});
+  d.rating=(document.getElementById('rating')||{}).value||'';
+  document.querySelectorAll('textarea').forEach((t,i)=>{d.textareas['ta_'+i]=t.value;});
+  document.querySelectorAll('.num-items').forEach(c=>{d.lists[c.id]=c.querySelectorAll('.num-item').length;});
+  return d;
+}
+function saveAll(silent){
+  try{localStorage.setItem('naenae_m5_explore',JSON.stringify(collectData()));if(!silent)showToast();}
+  catch(e){if(!silent)showToast('❌ บันทึกไม่สำเร็จ');}
+}
+function loadSaved(){
+  try{
+    const raw=localStorage.getItem('naenae_m5_explore');if(!raw)return;
+    const d=JSON.parse(raw);
+    if(d.info){['name','klass','num','date'].forEach(id=>{if(d.info[id]!=null){const el=document.getElementById(id);if(el)el.value=d.info[id];}});}
+    if(d.lists){Object.keys(d.lists).forEach(id=>{const c=document.getElementById(id);if(!c)return;const dc=c.getAttribute('data-dot')||'';while(c.querySelectorAll('.num-item').length<d.lists[id])addItem(id,dc);});}
+    if(d.rating)setRating(d.rating);
+    if(d.textareas){[...document.querySelectorAll('textarea')].forEach((t,i)=>{const v=d.textareas['ta_'+i];if(v!=null){t.value=v;t.style.height='auto';t.style.height=t.scrollHeight+'px';}});}
+  }catch(e){}
+}
+function clearAll(){
+  if(!confirm('ล้างคำตอบทั้งหมดหรือเปล่า?'))return;
+  localStorage.removeItem('naenae_m5_explore');
+  document.querySelectorAll('textarea').forEach(t=>{t.value='';t.style.height='auto';});
+  ['name','klass','num','date'].forEach(id=>{const el=document.getElementById(id);if(el&&id!=='date')el.value='';});
+  setRating('');
+  showToast('🗑 ล้างแล้ว!');
+}
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg||'✅ บันทึกแล้ว!';
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);
+}
+// ===== EXPORT PNG =====
+async function sendAnswer(){
+  const btn=document.getElementById('sendBtn'),bar=document.querySelector('.save-bar'),old=btn.textContent;
+  btn.disabled=true;btn.textContent='⏳ กำลังสร้างรูป...';bar.style.visibility='hidden';
+  saveAll(true);await new Promise(r=>setTimeout(r,200));
+  try{
+    const canvas=await html2canvas(document.body,{scale:2,useCORS:true,backgroundColor:'#fdfbf8',
+      windowWidth:document.documentElement.scrollWidth,windowHeight:document.documentElement.scrollHeight});
+    const nm=(document.getElementById('name').value||'นักเรียน').trim().replace(/\s+/g,'_');
+    const a=document.createElement('a');a.download='MY_M5_EXPLORE'+'_'+nm+'.png';a.href=canvas.toDataURL('image/png');a.click();
+    bar.style.visibility='visible';btn.disabled=false;btn.textContent=old;
+    showToast('📤 ดาวน์โหลดรูปแล้ว! ส่งให้ครูได้เลย');
+  }catch(e){bar.style.visibility='visible';btn.disabled=false;btn.textContent=old;showToast('❌ สร้างรูปไม่สำเร็จ ลองใหม่นะ');}
+}
+const di=document.getElementById('date');if(di&&!di.value)di.value=new Date().toISOString().split('T')[0];
+loadSaved();
+</script>
+
+
+</body>
+</html>

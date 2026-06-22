@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แดชบอร์ดครู — NaeNae MY JOURNEY</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@400;500;600&family=Itim&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f8f6ff;--card:#fff;--ink:#3a3060;--muted:#8880aa;
+  --pink:#ff8fab;--blue:#7ec8e3;--green:#5fbf8f;--purple:#b08fea;
+  --yellow:#f0a93a;--teal:#4dbfbf;
+  --accent:var(--purple);
+  --shadow:0 2px 16px rgba(100,80,160,.1);
+  --rad:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--ink);min-height:100vh}
+
+/* LOGIN */
+#loginScreen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#f4eeff,#eef7fb,#fff0f4);
+}
+.login-box{background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 8px 40px rgba(100,80,160,.15);text-align:center;max-width:380px;width:100%}
+.login-box h1{font-family:'Mali';font-size:22px;color:var(--purple);margin-bottom:6px}
+.login-box p{font-family:'Sarabun';font-size:14px;color:var(--muted);margin-bottom:24px}
+.login-box input{
+  width:100%;border:2px solid #e0d8f0;border-radius:12px;padding:12px 16px;
+  font-family:'Sarabun';font-size:15px;color:var(--ink);outline:none;
+  transition:.2s;margin-bottom:12px;background:#faf8ff;
+}
+.login-box input:focus{border-color:var(--purple)}
+.btn-login{
+  width:100%;background:var(--purple);color:#fff;border:none;border-radius:12px;
+  padding:12px;font-family:'Mali';font-weight:700;font-size:16px;cursor:pointer;
+  transition:.15s;box-shadow:0 4px 12px rgba(176,143,234,.4);
+}
+.btn-login:hover{filter:brightness(1.08)}
+.login-err{color:var(--pink);font-family:'Sarabun';font-size:13px;margin-top:8px;min-height:20px}
+
+/* DASHBOARD */
+#dashboard{display:none}
+.topbar{
+  background:linear-gradient(135deg,var(--purple),#8b5cf6);
+  padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.topbar-title{font-family:'Mali';font-weight:700;font-size:20px;color:#fff;display:flex;align-items:center;gap:10px}
+.btn-logout{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:7px 18px;font-family:'Mali';font-size:14px;cursor:pointer;transition:.15s}
+.btn-logout:hover{background:rgba(255,255,255,.3)}
+
+.dash-body{max-width:1100px;margin:24px auto;padding:0 18px}
+
+/* STAT CARDS */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:700px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:var(--card);border-radius:var(--rad);padding:18px;box-shadow:var(--shadow);text-align:center}
+.stat-val{font-family:'Mali';font-weight:700;font-size:32px;margin-bottom:4px}
+.stat-lbl{font-family:'Sarabun';font-size:13px;color:var(--muted)}
+
+/* CHARTS ROW */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+@media(max-width:640px){.charts-row{grid-template-columns:1fr}}
+.chart-card{background:var(--card);border-radius:var(--rad);padding:20px;box-shadow:var(--shadow)}
+.chart-title{font-family:'Mali';font-weight:700;font-size:15px;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+
+/* TABS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#fff;border:2px solid #e0d8f0;color:var(--muted);border-radius:20px;padding:6px 18px;font-family:'Mali';font-size:14px;cursor:pointer;transition:.15s}
+.tab.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.tab:hover:not(.active){border-color:var(--purple);color:var(--purple)}
+
+/* TABLE */
+.tbl-wrap{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);overflow:hidden;margin-bottom:24px}
+.tbl-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #f0ecfc}
+.tbl-header h3{font-family:'Mali';font-weight:700;font-size:16px;color:var(--ink)}
+.tbl-search{border:2px solid #e0d8f0;border-radius:20px;padding:7px 14px;font-family:'Sarabun';font-size:14px;color:var(--ink);outline:none;min-width:200px;transition:.2s}
+.tbl-search:focus{border-color:var(--purple)}
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:#f4eeff;font-family:'Mali';font-weight:700;color:var(--purple);padding:10px 14px;text-align:left;white-space:nowrap;position:sticky;top:0}
+td{padding:9px 14px;border-bottom:1px solid #f5f0ff;color:var(--ink);vertical-align:top;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:hover td{background:#faf8ff}
+.badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-family:'Mali';font-weight:700;color:#fff}
+.b-m1{background:var(--pink)}.b-m2{background:var(--green)}.b-m3{background:var(--purple)}
+.b-m4{background:var(--yellow)}.b-m5{background:var(--blue)}.b-m6{background:var(--teal)}
+.rating-dot{display:inline-flex;align-items:center;gap:3px;font-family:'Mali';font-weight:700}
+.r-stars{color:var(--yellow);font-size:13px}
+
+/* EXPORT */
+.btn-export{background:var(--green);color:#fff;border:none;border-radius:20px;padding:8px 20px;font-family:'Mali';font-weight:700;font-size:14px;cursor:pointer;transition:.15s;box-shadow:0 3px 10px rgba(95,191,143,.35)}
+.btn-export:hover{filter:brightness(1.08)}
+
+/* EMPTY */
+.empty{text-align:center;padding:48px;color:var(--muted);font-family:'Mali';font-size:15px}
+</style>
+</head>
+<body>
+
+<!-- ======= LOGIN ======= -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div style="font-size:40px;margin-bottom:10px">🔐</div>
+    <h1>แดชบอร์ดครูแนะแนว</h1>
+    <p>โรงเรียนพูลเจริญวิทยาคม</p>
+    <input type="password" id="pwInput" placeholder="รหัสผ่านครู" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="btn-login" onclick="doLogin()">เข้าสู่ระบบ</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- ======= DASHBOARD ======= -->
+<div id="dashboard">
+  <div class="topbar">
+    <div class="topbar-title">📊 แดชบอร์ด MY JOURNEY</div>
+    <button class="btn-logout" onclick="doLogout()">ออกจากระบบ</button>
+  </div>
+
+  <div class="dash-body">
+
+    <!-- STAT CARDS -->
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-val" id="stTotal" style="color:var(--purple)">—</div>
+        <div class="stat-lbl">รายการทั้งหมด</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stStudents" style="color:var(--blue)">—</div>
+        <div class="stat-lbl">นักเรียน (ชื่อไม่ซ้ำ)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stAvgRating" style="color:var(--yellow)">—</div>
+        <div class="stat-lbl">คะแนนเฉลี่ย (1–5)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stLevels" style="color:var(--green)">—</div>
+        <div class="stat-lbl">ระดับที่มีข้อมูล</div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">📈 จำนวนผู้ส่งแต่ละระดับ</div>
+        <canvas id="chartCount" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">⭐ คะแนนเฉลี่ยแต่ละระดับ</div>
+        <canvas id="chartRating" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-lv="ALL" onclick="switchTab(this)">ทั้งหมด</button>
+      <button class="tab" data-lv="M1" onclick="switchTab(this)">M.1</button>
+      <button class="tab" data-lv="M2" onclick="switchTab(this)">M.2</button>
+      <button class="tab" data-lv="M3" onclick="switchTab(this)">M.3</button>
+      <button class="tab" data-lv="M4" onclick="switchTab(this)">M.4</button>
+      <button class="tab" data-lv="M5" onclick="switchTab(this)">M.5</button>
+      <button class="tab" data-lv="M6" onclick="switchTab(this)">M.6</button>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-header">
+        <h3 id="tblTitle">ข้อมูลทั้งหมด</h3>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input class="tbl-search" id="search" placeholder="🔍 ค้นหาชื่อ / ชั้น..." oninput="renderTable()">
+          <button class="btn-export" onclick="exportCSV()">⬇ ดาวน์โหลด CSV</button>
+        </div>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>ระดับ</th><th>ชื่อ-สกุล</th><th>ชั้น</th>
+              <th>เลขที่</th><th>วันที่</th><th>คะแนน</th><th>เวลาบันทึก</th>
+            </tr>
+          </thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// =========== CONFIG ===========
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx-u4DPvvlYBagDedWbU3f_tyS8ZbKVT4S_R5XivP4i1AzvenQh5P9hyJxAF_WUnP8n_A/exec';
+
+// =========== AUTH ===========
+const PW_HASH = 'b14a7b8059d9c055954c92674ce60032a986ee9da3e42b64d5e45e51c2b65c04'; // default: "naenae2567"
+
+async function sha256(msg){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function doLogin(){
+  const pw = document.getElementById('pwInput').value;
+  const h = await sha256(pw);
+  if(h === PW_HASH){
+    sessionStorage.setItem('nae_auth','1');
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+    loadData();
+  } else {
+    document.getElementById('loginErr').textContent = '❌ รหัสผ่านไม่ถูกต้อง';
+    document.getElementById('pwInput').value = '';
+  }
+}
+
+function doLogout(){
+  sessionStorage.removeItem('nae_auth');
+  location.reload();
+}
+
+// =========== DATA ===========
+let allRows = [];
+let currentLevel = 'ALL';
+let chartCount, chartRating;
+
+const LEVEL_COLORS = {
+  M1:'#ff8fab',M2:'#5fbf8f',M3:'#b08fea',
+  M4:'#f0a93a',M5:'#7ec8e3',M6:'#4dbfbf'
+};
+const LEVELS = ['M1','M2','M3','M4','M5','M6'];
+const LEVEL_NAMES = {M1:'START',M2:'GROWTH',M3:'CROSSROADS',M4:'JOURNEY',M5:'EXPLORE',M6:'TCAS PLAN'};
+
+async function loadData(){
+  try{
+    const res = await fetch(WEB_APP_URL + '?action=getData');
+    const json = await res.json();
+    if(json.rows) allRows = json.rows;
+  } catch(e){
+    // fallback: if backend doesn't support getData yet, show empty state
+    allRows = [];
+  }
+  renderAll();
+}
+
+function renderAll(){
+  const rows = filteredRows();
+
+  // stats
+  const names = new Set(allRows.map(r=>r.name).filter(Boolean));
+  const ratings = allRows.map(r=>parseFloat(r.rating)).filter(x=>!isNaN(x)&&x>0);
+  const avg = ratings.length ? (ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1) : '—';
+  const activeLevels = new Set(allRows.map(r=>r.level).filter(Boolean)).size;
+
+  document.getElementById('stTotal').textContent = allRows.length;
+  document.getElementById('stStudents').textContent = names.size;
+  document.getElementById('stAvgRating').textContent = avg;
+  document.getElementById('stLevels').textContent = activeLevels + ' / 6';
+
+  renderCharts();
+  renderTable();
+}
+
+function filteredRows(){
+  const q = (document.getElementById('search')||{}).value||'';
+  return allRows.filter(r=>{
+    const levelOk = currentLevel==='ALL' || r.level===currentLevel;
+    const searchOk = !q || JSON.stringify(r).toLowerCase().includes(q.toLowerCase());
+    return levelOk && searchOk;
+  });
+}
+
+function renderCharts(){
+  const countData = LEVELS.map(lv=>allRows.filter(r=>r.level===lv).length);
+  const ratingData = LEVELS.map(lv=>{
+    const rv = allRows.filter(r=>r.level===lv).map(r=>parseFloat(r.rating)).filter(x=>!isNaN(x)&&x>0);
+    return rv.length ? +(rv.reduce((a,b)=>a+b,0)/rv.length).toFixed(2) : 0;
+  });
+
+  if(chartCount) chartCount.destroy();
+  chartCount = new Chart(document.getElementById('chartCount'),{
+    type:'bar',
+    data:{
+      labels:LEVELS.map(lv=>`M.${lv[1]} ${LEVEL_NAMES[lv]}`),
+      datasets:[{data:countData,backgroundColor:LEVELS.map(lv=>LEVEL_COLORS[lv]),borderRadius:8,borderSkipped:false}]
+    },
+    options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}
+  });
+
+  if(chartRating) chartRating.destroy();
+  chartRating = new Chart(document.getElementById('chartRating'),{
+    type:'bar',
+    data:{
+      labels:LEVELS.map(lv=>`M.${lv[1]}`),
+      datasets:[{data:ratingData,backgroundColor:LEVELS.map(lv=>LEVEL_COLORS[lv]+'cc'),borderRadius:8,borderSkipped:false}]
+    },
+    options:{
+      plugins:{legend:{display:false}},
+      scales:{y:{min:0,max:5,ticks:{stepSize:1}}}
+    }
+  });
+}
+
+function renderTable(){
+  const rows = filteredRows();
+  const q = (document.getElementById('search')||{}).value||'';
+  const body = document.getElementById('tblBody');
+  document.getElementById('tblTitle').textContent =
+    currentLevel==='ALL' ? `ข้อมูลทั้งหมด (${rows.length} รายการ)` :
+    `M.${currentLevel[1]} ${LEVEL_NAMES[currentLevel]} (${rows.length} รายการ)`;
+
+  if(!rows.length){
+    body.innerHTML = '<tr><td colspan="8" class="empty">ยังไม่มีข้อมูล — รอนักเรียนส่งผ่านใบกิจกรรม</td></tr>';
+    return;
+  }
+
+  body.innerHTML = rows.map((r,i)=>{
+    const lv = r.level||'';
+    const stars = '★'.repeat(parseInt(r.rating)||0) + '☆'.repeat(5-(parseInt(r.rating)||0));
+    const ts = r.timestamp ? new Date(r.timestamp).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}) : '—';
+    return `<tr>
+      <td>${i+1}</td>
+      <td><span class="badge b-${lv.toLowerCase()}">${lv}</span></td>
+      <td title="${r.name||''}">${r.name||'—'}</td>
+      <td>${r.klass||'—'}</td>
+      <td>${r.num||'—'}</td>
+      <td>${r.date||'—'}</td>
+      <td><span class="rating-dot"><span class="r-stars">${r.rating||'—'}</span></span></td>
+      <td>${ts}</td>
+    </tr>`;
+  }).join('');
+}
+
+function switchTab(btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  currentLevel = btn.dataset.lv;
+  renderTable();
+}
+
+function exportCSV(){
+  const rows = filteredRows();
+  if(!rows.length){alert('ไม่มีข้อมูลให้ดาวน์โหลด');return;}
+  const headers = ['ระดับ','ชื่อ-สกุล','ชั้น','เลขที่','วันที่','คะแนน','เวลาบันทึก'];
+  const csv = [headers.join(','),...rows.map(r=>[
+    r.level,r.name,r.klass,r.num,r.date,r.rating,r.timestamp
+  ].map(v=>'"'+(v||'').replace(/"/g,'""')+'"').join(','))].join('\n');
+  const a = document.createElement('a');
+  a.download = `NaeNae_${currentLevel}_${new Date().toISOString().slice(0,10)}.csv`;
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.click();
+}
+
+// auto-login if session still active
+if(sessionStorage.getItem('nae_auth')==='1'){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+  loadData();
+}
+</script>
+</body>
+</html>
